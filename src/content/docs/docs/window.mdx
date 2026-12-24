@@ -1,0 +1,58 @@
+---
+title: The window
+description: The tree, tabs and panes, the picker, themes, and how the window works on a phone.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+The window has the tree on the left, what you are working with in the middle, and [the details](/docs/details/) on the right. The footer names the area that takes your keys and shows the most useful ones.
+
+<Shot name="workspace" width={736} alt="The window: the tree, two panes with conversations, and the details panel." />
+
+<kbd>Cmd+b</kbd> hides or shows the tree, and <kbd>Cmd+d</kbd> the details.
+
+## The tree
+
+Each machine has a heading. Under it are your workspaces, and under each of those its files, sessions, terminals, editors and worktrees. [Scratch](/docs/sessions/#scratch) comes last.
+
+Move with <kbd>j</kbd> and <kbd>k</kbd>, open a row with <kbd>l</kbd> or <kbd>Enter</kbd>, and fold it with <kbd>h</kbd>. <kbd>/</kbd> narrows the tree to what holds the words you type. A right click on a row opens its menu, which names the keys doing the same. Machines, workspaces and worktrees also have a button for it.
+
+What you open takes the place of what the focused pane shows, which keeps running. With <kbd>Shift+Enter</kbd> it opens in a tab of its own. Something already open is selected instead.
+
+A workspace stays in the tree after its last session is gone, until you take it out.
+
+## Tabs and panes
+
+A tab holds one or more panes, and a pane shows a session, a terminal, a file or a draft. Split a pane with <kbd>Ctrl+q</kbd> <kbd>s</kbd> or <kbd>Ctrl+q</kbd> <kbd>v</kbd>, and move between them with <kbd>Ctrl+q</kbd> and <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>. [The keys](/docs/keys/#panes) also move, exchange, rotate and resize panes. Text you haven't sent survives all of it.
+
+Closing a pane or a tab closes the view only. Stopping what it shows is separate, with <kbd>Ctrl+q</kbd> <kbd>C</kbd>.
+
+Tabs and panes come back when you open the window again. In the desktop app, **New Window** in the **Session** menu opens a second one on the same machine.
+
+## Find anything
+
+<kbd>Cmd+p</kbd> opens the picker. It finds sessions and folders by name or path, those waiting for you first. Narrow the sessions with `@waiting`, `@running` or `@idle`. On a folder, <kbd>Enter</kbd> drafts a session and <kbd>Ctrl+s</kbd> opens a terminal.
+
+The folders are those you have worked in, the repositories [ghq](https://github.com/x-motemen/ghq) keeps, and the folders inside any you add under **Folders to offer** in **Settings → General**.
+
+## Appearance
+
+**Settings → Appearance** chooses between light and dark, or follows the system, and picks a theme for each. Catppuccin Latte and Nightfox are the ones you start with. TokyoNight, Gruvbox, Kanagawa and Rose Pine are among the others.
+
+<Shot name="appearance" width={736} alt="The Appearance settings, with the light theme, the dark theme and the themes folder." />
+
+For a theme of your own, put a file in [Ghostty's theme format](https://ghostty.org/docs/features/theme) into the `themes` folder beside [the settings file](/docs/settings/), named as the theme, and press **Read again**.
+
+Images in Markdown are left out until you allow them there. Local images and web images are separate choices, as loading a web image tells its server that you read it.
+
+In the desktop app, **Zoom** in **Settings → Window** draws the window larger or smaller. On macOS <kbd>Cmd+=</kbd> and <kbd>Cmd+-</kbd> do too.
+
+## On a phone
+
+A phone shows one thing at a time. The tree and the details open over the conversation, and a tap outside closes them.
+
+- Swipe the conversation sideways for the next tab.
+- Swipe a session or terminal in the tree to the left for its menu and the way to stop it.
+- Pinch the conversation to change the size of its text.
+
+[Machines and your phone](/docs/machines/#a-browser-or-a-phone) tells how to get there.

@@ -1,0 +1,51 @@
+---
+title: Getting started
+description: Start a session, answer it, open a second one beside it and leave them running.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+This page takes you from an open window to two sessions working side by side. You need [Adroit installed](/docs/install/) and one agent that works in your terminal.
+
+On Linux, read <kbd>Cmd</kbd> as <kbd>Ctrl+Shift</kbd>, except for sending a prompt, which is <kbd>Ctrl+Enter</kbd>.
+
+## Start a session
+
+1. Press <kbd>Cmd+n</kbd>. A draft of a new session opens.
+2. Under **Starts in**, choose the folder to work in. It starts as the folder you have selected or shown. With none, the session works in [a scratch folder](/docs/sessions/#scratch).
+3. Choose the agent under **Agent setup**.
+4. Write your first prompt and press <kbd>Cmd+Enter</kbd>.
+
+<Shot name="new-session" width={392} alt="The draft of a new session, with its folder, agent, new worktree and first prompt." />
+
+If the agent isn't signed in, the window offers to sign in. It does so in a terminal, and your prompt waits.
+
+## Answer it
+
+The conversation is drawn as the agent works: what it says, the commands it runs, the files it edits. When it wants to do something your settings don't allow by themselves, it asks.
+
+<Shot name="permission" width={490} alt="An agent asks to run a command, with the answers Allow, Always allow and Reject." />
+
+Press the number of an answer, or <kbd>Enter</kbd> for the first. You can also write what to do instead.
+
+To say more, press <kbd>i</kbd>, write, and send with <kbd>Cmd+Enter</kbd>. You don't have to wait for the agent to finish: it takes the prompt in when it can.
+
+## Open a second one beside it
+
+1. Press <kbd>Ctrl+q</kbd> <kbd>v</kbd> to split the pane.
+2. Press <kbd>Cmd+n</kbd> and start another session there. If it works in the same repository, type a name under **New worktree**, so the two don't edit the same files.
+3. Move between the panes with <kbd>Ctrl+q</kbd> <kbd>h</kbd> and <kbd>Ctrl+q</kbd> <kbd>l</kbd>.
+
+## Go to the one that needs you
+
+Sessions that wait for an answer, and those that finished while you weren't looking, are listed under **Needs you** below the tree. Step through them with <kbd>Cmd+j</kbd> and <kbd>Cmd+k</kbd>.
+
+## Leave
+
+Close the window whenever you like. The sessions run on, and are as you left them when you open Adroit again. To end one, press <kbd>Ctrl+q</kbd> <kbd>C</kbd>. Its conversation stays for a month, and you can continue it from there.
+
+## Next
+
+- [The window](/docs/window/): the tree, tabs and panes.
+- [The details panel](/docs/details/): read what a session changed.
+- [Machines and your phone](/docs/machines/): reach these sessions from elsewhere.

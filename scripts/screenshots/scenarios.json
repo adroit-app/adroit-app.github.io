@@ -1,0 +1,191 @@
+[
+  {
+    "prompt": "Every forecast looks its station up over the network. Keep what we find for a day, and don't let the tests touch the network.",
+    "steps": [
+      {
+        "timeline": [
+          {
+            "op": "add",
+            "id": "cache",
+            "title": "Keep station lookups for a day",
+            "description": "Forecasts for a known station start without the network."
+          },
+          {
+            "op": "add",
+            "id": "read",
+            "parent": "cache",
+            "title": "Find where stations are looked up",
+            "status": "completed",
+            "note": "Only findStation reaches the service."
+          },
+          {
+            "op": "add",
+            "id": "store",
+            "parent": "cache",
+            "title": "Keep lookups on disk with an age",
+            "status": "in_progress",
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "tests",
+            "parent": "cache",
+            "title": "Run the tests against a fake service",
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "docs",
+            "parent": "cache",
+            "title": "Say in the README where the cache lives"
+          }
+        ]
+      },
+      {
+        "say": "I'll look at how a station is found first."
+      },
+      {
+        "read": "src/stations.ts"
+      },
+      {
+        "read": "src/http.ts"
+      },
+      {
+        "search": "findStation",
+        "found": "src/stations.ts:10:export async function findStation(query: string)"
+      },
+      {
+        "think": "findStation is the only caller of get for stations. A small cache module with an injectable clock keeps the tests off the network."
+      },
+      {
+        "say": "`findStation` is the only place that asks the service for a station, so the cache fits in front of it:\n\n- a lookup younger than **24 hours** is answered from disk\n- an older one is asked again, and replaces what was kept\n- the clock and the folder are passed in, so tests need neither network nor waiting"
+      },
+      {
+        "write": "src/cache.ts",
+        "content": "import { mkdir, readFile, writeFile } from \"node:fs/promises\";\nimport { join } from \"node:path\";\n\nconst DAY = 24 * 60 * 60 * 1000;\n\nexport interface Cache {\n  folder: string;\n  now: () => number;\n}\n\n/** What `ask` answers, kept under `key` for a day. */\nexport async function keptForADay<T>(cache: Cache, key: string, ask: () => Promise<T>): Promise<T> {\n  const file = join(cache.folder, `${encodeURIComponent(key)}.json`);\n  const kept = await readFile(file, \"utf8\").then(JSON.parse, () => undefined);\n  if (kept && cache.now() - kept.at < DAY) return kept.value;\n  const value = await ask();\n  await mkdir(cache.folder, { recursive: true });\n  await writeFile(file, JSON.stringify({ at: cache.now(), value }));\n  return value;\n}\n"
+      },
+      {
+        "edit": "src/stations.ts",
+        "old": "import { get } from \"./http.ts\";\n",
+        "new": "import { type Cache, keptForADay } from \"./cache.ts\";\nimport { get } from \"./http.ts\";\n"
+      },
+      {
+        "edit": "src/stations.ts",
+        "old": "export async function findStation(query: string): Promise<Station> {\n  const found = await get<Station[]>(`/stations?q=${encodeURIComponent(query)}`);\n",
+        "new": "export async function findStation(query: string, cache: Cache): Promise<Station> {\n  const found = await keptForADay(cache, query, () =>\n    get<Station[]>(`/stations?q=${encodeURIComponent(query)}`),\n  );\n"
+      },
+      {
+        "timeline": [
+          {
+            "op": "update",
+            "id": "store",
+            "status": "completed",
+            "note": "src/cache.ts keeps any answer for a day."
+          },
+          {
+            "op": "update",
+            "id": "tests",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "say": "The cache is in. Now the tests, with a clock they can turn."
+      },
+      {
+        "write": "test/cache.test.ts",
+        "content": "import { mkdtemp } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { expect, test } from \"vitest\";\nimport { keptForADay } from \"../src/cache.ts\";\n\ntest(\"an answer is asked for again after a day\", async () => {\n  let now = 0;\n  let asked = 0;\n  const cache = { folder: await mkdtemp(join(tmpdir(), \"tidewatch-\")), now: () => now };\n  const ask = async () => ++asked;\n  expect(await keptForADay(cache, \"port merrow\", ask)).toBe(1);\n  expect(await keptForADay(cache, \"port merrow\", ask)).toBe(1);\n  now = 25 * 60 * 60 * 1000;\n  expect(await keptForADay(cache, \"port merrow\", ask)).toBe(2);\n});\n"
+      },
+      {
+        "run": "npm test",
+        "for": "Run the tests",
+        "hold": true
+      }
+    ]
+  },
+  {
+    "prompt": "High tide is an hour off on the night the clocks change. Find out why and fix it.",
+    "steps": [
+      {
+        "think": "The offset is fixed per station, so it cannot follow a change of clocks."
+      },
+      {
+        "run": "rg -n offsetMinutes src test",
+        "for": "Look for the offset",
+        "output": "src/stations.ts:6:  offsetMinutes: number;\nsrc/forecast.ts:11:  return new Date(tide.at.getTime() + station.offsetMinutes * 60_000);\n"
+      },
+      {
+        "say": "The service gives each station **one offset for the whole year**, and `localTime` adds it as it is. On the night the clocks change, every tide after 01:00 is told an hour late.\n\nI'll keep the station's time zone instead and let `Intl` work out the offset of each tide."
+      },
+      {
+        "edit": "src/stations.ts",
+        "old": "  offsetMinutes: number;\n",
+        "new": "  zone: string;\n"
+      },
+      {
+        "edit": "src/forecast.ts",
+        "old": "/** The local time a tide falls at. */\nexport function localTime(tide: Tide, station: Station): Date {\n  return new Date(tide.at.getTime() + station.offsetMinutes * 60_000);\n}\n",
+        "new": "/** The local time a tide falls at, as `06:12`. */\nexport function localTime(tide: Tide, station: Station): string {\n  return tide.at.toLocaleTimeString(\"en-GB\", {\n    timeZone: station.zone,\n    timeStyle: \"short\",\n  });\n}\n"
+      },
+      {
+        "say": "The recorded stations in `test/fixtures` have no zone yet. I need to fetch them once more to test the night of 25 October."
+      },
+      {
+        "run": "npm run fixtures -- --station port-merrow",
+        "for": "Fetch the recorded stations again from tides.example.com",
+        "ask": true,
+        "output": "wrote test/fixtures/port-merrow.json\n"
+      },
+      {
+        "say": "Fixed. Tides on both sides of the change are told in the time the clocks show."
+      }
+    ]
+  },
+  {
+    "prompt": "Add a --quiet flag that skips the whistle.",
+    "steps": [
+      {
+        "say": "The whistle is the bell character in `main.rs`; the flag only has to leave it out."
+      },
+      {
+        "edit": "src/main.rs",
+        "old": "    println!(\"\\x07The kettle is ready.\");\n",
+        "new": "    let bell = if std::env::args().any(|a| a == \"--quiet\") { \"\" } else { \"\\x07\" };\n    println!(\"{bell}The kettle is ready.\");\n"
+      },
+      {
+        "run": "cargo test",
+        "for": "Run the tests",
+        "output": "test result: ok. 3 passed; 0 failed"
+      },
+      {
+        "say": "`kettle 4 --quiet` now ends without a sound. The message is still printed."
+      }
+    ]
+  },
+  {
+    "prompt": "Draft the 2.0 notes from the commits since 1.9. Keep it to what a reader would notice.",
+    "steps": [
+      {
+        "run": "git log --oneline v1.9.0..",
+        "for": "Read the commits since 1.9",
+        "output": "4e1c9aa search: rank by when a note was last opened\n9b07d12 sync: resume after sleep\n1f52c3e notes: link by heading\nc81d0be deps: update everything"
+      },
+      {
+        "edit": "CHANGELOG.md",
+        "old": "# Changelog\n",
+        "new": "# Changelog\n\n## 2.0.0\n\n- Notes you opened lately come first in search.\n- Sync picks up where it stopped when your laptop wakes.\n- A link can point at a heading inside a note.\n"
+      },
+      {
+        "say": "The draft is in `CHANGELOG.md`. Three things a reader would notice made it in:\n\n| Change | Why it is worth a line |\n| --- | --- |\n| Search ranks by last opened | results come in another order |\n| Sync resumes after sleep | fewer duplicates in the morning |\n| Links to headings | a new way to write links |\n\nI left out the dependency updates. Should 2.0 say that notes from 1.x are converted on first start?"
+      }
+    ]
+  },
+  {
+    "prompt": "Where do the station names in the README come from?",
+    "steps": [
+      {
+        "say": "They are made up. The README uses `Port Merrow` as an example, and the service answers with whatever station is closest to the name you type."
+      }
+    ]
+  }
+]

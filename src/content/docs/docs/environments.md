@@ -1,81 +1,46 @@
 ---
-title: Environments and work machines
-description: Run sessions on another machine and see them in the same window, beside this Mac's.
+title: Environments
+description: Keep work for an employer and your own apart on one machine.
 ---
 
-An **environment** is a named place to work: a connection, its agent
-profiles and its work settings. Every window lists every environment under a
-heading of its own in the tree, and connects to all of them. One that cannot
-be reached stays listed with the work last received from it, and the others
-stay usable.
+An environment is a named place to work on a machine. Each has its own sessions and terminals, agent profiles, settings, extensions and scratch folder. Until you add a second one there is nothing to choose.
 
-An environment uses this computer, or a **work machine** this computer paired
-with: another Mac or a Linux machine that runs Adroit's hosts. Its sessions
-run there, with the agents, logins and repositories installed there, and keep
-running when this computer sleeps or closes.
+:::caution
+Environments keep work tidy, not secret. Their agents run as the same user and can read the same files.
+:::
 
-## Set up a work machine
+## Add one
 
-On the work machine, register its gateway as a service of your user, which
-starts the terminal host and the work host whenever none runs:
+Choose **Add environment…** below the tree, or run:
 
 ```sh
-adroit remote enable
+adroit environment add work --name "Work"
 ```
 
-It starts with the `PATH` your login shell has, so it has to find the
-agents, git, jj and any program your sessions use. On macOS, run it with the
-`adroit` inside Adroit.app, and allow Adroit to find devices on the local
-network when macOS asks. On Linux, the services run without a login only when
-you have enabled lingering for your user. `adroit remote disable` stops and
-removes it. Settings also turns the gateway on and off; turning it off ends
-none of the work it served.
+It starts empty, with the settings a new machine has. Set up its [profiles](/docs/agents/#profiles) so that its agents use the accounts you want there. Two environments share a login unless their profiles name different folders.
 
-A machine without a desktop needs only the build without the window; see
-[Install](/docs/install/#a-work-machine-without-a-window).
+Each environment has a heading in the tree. What you start from its rows belongs to it.
 
-## Pair with it
+## Accounts for git and GitHub
 
-From the window, add an environment below the tree. It lists the work machines
-announcing themselves on the local network, or takes an address. A machine
-not paired yet shows a code: run this on the work machine and type it there:
+An `[env]` table in the environment's settings file sets variables for everything that runs in it, its agents and terminals included:
 
-```sh
-adroit remote pair
+```toml
+[env]
+GH_CONFIG_DIR = "/Users/me/accounts/work-gh"
+GIT_CONFIG_GLOBAL = "/Users/me/accounts/work-gitconfig"
 ```
 
-From the command line, `adroit connect pair <address>` on this computer does
-the same. `adroit connect` checks the connection without changing anything.
+The settings of the environment `work` are in `~/.config/adroit/environments/work/settings.toml`.
 
-Adding lists the environments that machine already serves: its own, and each
-one made there from any computer, with how many of its sessions run. Join one
-to work in it from this computer too, so work started on one computer goes on
-from another and every window that joined sees and drives the same sessions;
-or make a new one. An idle environment nobody lists can be deleted there,
-after asking, which removes its history, settings and logins from that
-machine.
+## Move a workspace
 
-The environment is named after its work machine unless you name it, and
-every window lists it at once. Its heading's menu renames it, tries it again,
-pairs with it again, or removes it. Removing an environment ends nothing:
-its sessions keep running on its machine, and Settings can restore it.
+A workspace's menu moves it to another environment of its machine, with its sessions. Sessions that run are put to sleep, moved and woken there. The move is refused, and nothing moves, when a session can't sleep just then or the other environment has no profile of the same id.
 
-## What stays where
+Its terminals stay where they started.
 
-- Agent profiles, their logins, working directories and console themes
-  belong to the environment, on its work machine. Log in to an agent there.
-- Fonts, zoom, themes, the prompt's and the reader's Neovim configuration,
-  the details panel's arrangement, key bindings and other display and input
-  preferences stay on this computer, for every environment.
-- Paths on a work machine are its own: this computer's file tools cannot
-  open them.
+## Remove or delete
 
-Several environments can share one work machine, each with its own settings
-and sessions. That is an organizing boundary, not a security one: they run as
-the same user there.
+**Remove** takes an environment out of your window only. Its sessions go on, and **Settings → Removed** brings it back.
 
-## Replacing the hosts
-
-Replacing the work host leaves the terminal host and its sessions running.
-Replacing the terminal host ends its programs, so a window never does it on
-its own; it offers to, with a banner naming the environment.
+**Delete** is for every window: the history of its sessions and its settings go. It is refused while something runs in it. Your folders and the agents' own records and logins stay.

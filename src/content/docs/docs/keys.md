@@ -1,124 +1,111 @@
 ---
 title: Keys
-description: Adroit's main keys, where keys go, and how to change them in keys.toml or Settings.
+description: The keys that move you around the window, and how to change them.
 ---
 
-Every key Adroit handles runs a named action, and every action can be bound
-to other keys. <kbd>F1</kbd> shows the bindings in force wherever the keys
-are. The menu bar offers every action too, with its key.
+Press <kbd>F1</kbd> at any time for the full list, with the keys of the area you are in first.
 
-<kbd>Mod</kbd> is <kbd>Cmd</kbd> on macOS and <kbd>Ctrl+Shift</kbd>
-elsewhere, so one binding serves every platform.
+On macOS these are as written. On Linux, read <kbd>Cmd</kbd> as <kbd>Ctrl+Shift</kbd>. Keys written one after another, such as <kbd>Ctrl+q</kbd> <kbd>h</kbd>, are pressed in turn. After <kbd>Ctrl+q</kbd> you may keep holding <kbd>Ctrl</kbd>.
 
-## The main keys
+## Everywhere
 
-| Keys | Action |
+| Keys | What they do |
 | --- | --- |
-| <kbd>Ctrl+q h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> | Move between the tree, the windows, the prompt and the details |
-| <kbd>Ctrl+q s</kbd>, <kbd>Ctrl+q v</kbd> | Split below or beside the focused window |
-| <kbd>Ctrl+q c</kbd>, <kbd>Ctrl+q o</kbd> | Close the window, or close every other |
-| <kbd>Ctrl+Tab</kbd>, <kbd>Ctrl+Shift+Tab</kbd> | Next or previous tab |
-| <kbd>Ctrl+q g &lt;</kbd>, <kbd>Ctrl+q g &gt;</kbd> | Move the tab a place to either side |
-| <kbd>Ctrl+q M</kbd>, <kbd>Ctrl+q m 1</kbd> … | Merge the tab into the one before it, or into a tab by number |
-| <kbd>Ctrl+q e</kbd> | Switch a Markdown document between its viewer and Neovim |
-| <kbd>Mod+1</kbd> … <kbd>Mod+9</kbd> | Go to a tab |
-| <kbd>Mod+p</kbd> | Go to a session, or choose or clone where to start one |
-| <kbd>Mod+t</kbd> | Start a session in the selected or focused directory |
-| <kbd>Mod+o</kbd> | Resume a past conversation |
-| <kbd>Mod+j</kbd>, <kbd>Mod+k</kbd> | Next or previous session waiting on you |
-| <kbd>Ctrl+q }</kbd>, <kbd>Ctrl+q {</kbd> | Next or previous workspace |
-| <kbd>Mod+s</kbd>, <kbd>Mod+e</kbd> | Open a shell or Neovim in the current directory |
-| <kbd>Mod+n</kbd> | Open another window |
-| <kbd>Mod+f</kbd>, <kbd>Mod+r</kbd> | Filter the tree, or read everything again |
-| <kbd>Mod+b</kbd>, <kbd>Mod+d</kbd> | Show or hide the tree or the details |
-| <kbd>Mod+,</kbd> | Open Settings |
-| <kbd>F1</kbd> | Show the keys for where you are |
+| <kbd>F1</kbd> | Show the key list |
+| <kbd>Cmd+p</kbd> | Find a session or folder |
+| <kbd>Cmd+j</kbd> <kbd>Cmd+k</kbd> | Show the next or previous session that needs you |
+| <kbd>Cmd+n</kbd> | Draft a session in the folder selected or shown |
+| <kbd>Cmd+t</kbd> | Open a terminal there |
+| <kbd>Cmd+b</kbd> | Show or hide the tree |
+| <kbd>Cmd+d</kbd> | Show or hide the details |
+| <kbd>Cmd+,</kbd> | Open the settings |
 
-<kbd>Ctrl+q</kbd> is a prefix: it reaches Adroit from anywhere, the prompt's
-insert mode and a console included, as <kbd>Ctrl+w</kbd> does in Vim. Within
-it, a key held with <kbd>Ctrl</kbd> means the same as without, so
-<kbd>Ctrl+q Ctrl+h</kbd> is <kbd>Ctrl+q h</kbd>. <kbd>Ctrl+w</kbd> stays with
-the program in the console or the prompt. To send <kbd>Ctrl+q</kbd> itself to
-the console, press <kbd>Ctrl+q .</kbd>.
+<kbd>Cmd+n</kbd> and <kbd>Cmd+t</kbd> open in the focused pane. With <kbd>Shift</kbd> they open in a tab of their own, on macOS.
 
-An action that steps through something repeats with its last key:
-<kbd>Ctrl+q g t t t</kbd> goes three tabs on. The mode chip says `REPEAT`
-meanwhile.
+A browser keeps some of these for itself. There, and to open in a tab of its own on Linux, use the sequences: <kbd>Ctrl+q</kbd> <kbd>g</kbd> and then <kbd>n</kbd>, <kbd>t</kbd> or <kbd>w</kbd>, or <kbd>N</kbd> and <kbd>T</kbd> for a tab of its own.
 
-The keys of [the tree](/docs/window/#moving-in-the-tree),
-[the prompt](/docs/prompt/#keys) and
-[the console](/docs/window/#reading-a-console) are on their pages. The
-[complete reference](https://github.com/adroit-app/Adroit/blob/main/docs/spec/reference/keys.md)
-lists every action and every default binding.
+## Tabs
 
-## Where the keys go
+| Keys | What they do |
+| --- | --- |
+| <kbd>Cmd+]</kbd> <kbd>Cmd+[</kbd> | Show the next or previous tab |
+| <kbd>Ctrl+Tab</kbd> <kbd>Ctrl+Shift+Tab</kbd> | The same |
+| <kbd>Cmd+1</kbd> to <kbd>Cmd+9</kbd> | Show that tab |
+| <kbd>Ctrl+q</kbd> <kbd>g</kbd> <kbd>Tab</kbd> | Show the tab you were in before |
+| <kbd>Ctrl+q</kbd> <kbd>g</kbd> <kbd>&gt;</kbd> or <kbd>&lt;</kbd> | Move the tab |
+| <kbd>Cmd+w</kbd> | Close the tab; what it shows keeps running |
 
-The mode chip at the bottom left says where the keys go: `TREE`, `CONSOLE`,
-`INSERT` for the prompt, or `PASS` while a console takes every key. Keys go
-there whatever a click left focused, but for a text field being typed in.
+## Panes
 
-### Over the window
+Each begins with <kbd>Ctrl+q</kbd>.
 
-A picker, the list of past conversations, a menu, a question, the keys help
-and the sheet adding an environment hold the keys while they are open, and
-share one set of bindings: <kbd>Ctrl+n</kbd> and <kbd>Ctrl+p</kbd> (or the
-arrow keys, <kbd>Tab</kbd> and <kbd>Shift+Tab</kbd>) move, <kbd>Enter</kbd>
-chooses, and <kbd>Esc</kbd> or a click on the shade around it closes it. A
-question also takes <kbd>y</kbd> and <kbd>n</kbd>. Each names the keys bound
-now along its foot.
+| Then | What it does |
+| --- | --- |
+| <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> | Move to the pane that way, or on to the tree or the details |
+| <kbd>q</kbd> <kbd>Q</kbd> | Go round the panes, forward or back |
+| <kbd>t</kbd> <kbd>b</kbd> | Go to the first or last pane |
+| <kbd>s</kbd> | Split below |
+| <kbd>v</kbd> | Split to the right |
+| <kbd>c</kbd> | Close the pane |
+| <kbd>o</kbd> | Close the other panes |
+| <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> | Move the pane to that edge |
+| <kbd>x</kbd> <kbd>r</kbd> | Exchange or rotate panes |
+| <kbd>&gt;</kbd> <kbd>&lt;</kbd> <kbd>+</kbd> <kbd>-</kbd> | Make the pane wider, narrower, taller or shorter |
+| <kbd>=</kbd> | Give the panes equal sizes |
+| <kbd>C</kbd> | Stop the session, terminal or editor |
 
-The [lightbox](/docs/window/#images-and-the-lightbox) takes every key too,
-by bindings of its own.
+A key that steps, such as <kbd>&gt;</kbd>, repeats without <kbd>Ctrl+q</kbd> until you press something else. The footer says `REPEAT` meanwhile.
 
-## Changing them
+## In the tree
 
-Change bindings in **Settings › Keys**, by action or by area. Keys are
-recorded as you press them, and a binding that would collide with another is
-pointed out. Each change is written into your keys file at once, its
-comments kept.
+| Keys | What they do |
+| --- | --- |
+| <kbd>j</kbd> <kbd>k</kbd> | Move down or up |
+| <kbd>g</kbd> <kbd>g</kbd>, <kbd>G</kbd> | Go to the first or last row |
+| <kbd>l</kbd> or <kbd>Enter</kbd> | Open the row, or fold and unfold it |
+| <kbd>Shift+Enter</kbd> | Open it in a tab of its own |
+| <kbd>h</kbd> | Fold the row, or go to the one it is under |
+| <kbd>/</kbd> | Narrow the tree |
+| <kbd>R</kbd> | Rename the session |
 
-The file is `~/.config/adroit/keys.toml` (or under `$XDG_CONFIG_HOME`, or
-wherever `$ADROIT_KEYS` points). Adroit reads it again whenever it changes;
-a mistake in it is reported at the bottom of the window, and the bindings in
-force stay as they were.
+## In a conversation
+
+| Keys | What they do |
+| --- | --- |
+| <kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd> | Write in the prompt |
+| <kbd>Ctrl+q</kbd> <kbd>k</kbd> | Go from the prompt to the conversation |
+| <kbd>Ctrl+q</kbd> <kbd>j</kbd> | Go back to the prompt |
+| <kbd>Esc</kbd> | Leave a plain text prompt; in Neovim, return to normal mode |
+| <kbd>Cmd+Enter</kbd>, on Linux <kbd>Ctrl+Enter</kbd> | Send |
+| <kbd>R</kbd> | Rename the session |
+
+While you read, Vim's keys also move, scroll, search, fold and copy in the conversation. <kbd>F1</kbd> lists them.
+
+## In the files
+
+These work in the **Files** tab of the details.
+
+| Keys | What they do |
+| --- | --- |
+| <kbd>N</kbd> <kbd>K</kbd> | Make a file or a directory |
+| <kbd>-</kbd> | Mark or unmark |
+| <kbd>C</kbd> <kbd>M</kbd> <kbd>P</kbd> | Copy, cut and paste |
+| <kbd>D</kbd> | Move to the trash, after asking |
+| <kbd>Cmd+s</kbd> | Save the file open in the built-in editor |
+
+## Change them
+
+**Settings → Keys** lists every binding of the window. The keys inside a conversation and its prompt, such as the one that sends, are fixed. Press the keys you want, and it warns you when they clash with others. The changes are kept as a `keys.toml`, which you can also write there by hand:
 
 ```toml
 [tree]
 "Ctrl+n" = "cursor.down"
-"Ctrl+p" = "cursor.up"
-"X" = "none"
-"Ctrl+x" = "session.stop"
+j = "none"
 
-[console]
-"Ctrl+c" = "console.send Ctrl+c"
-
-[console.claude]
-"Tab" = "console.send"
+[global]
+"Ctrl+q w" = "pane.next"
 ```
 
-Each table is an area of the window, and each entry binds keys to an action.
-A binding replaces the one the area had for those keys; `"none"` takes the
-keys away.
+Each table is an area: `tree`, `content`, `details`, `files`, `prompt`, `editor`, `terminal`, or `global` for all of them. `none` takes a key away. The key list names the action behind each binding. Write `Mod` for the key that is <kbd>Cmd</kbd> on macOS and <kbd>Ctrl+Shift</kbd> elsewhere.
 
-| Area | Holds the keys for |
-| --- | --- |
-| `global` | every area, after the area's own |
-| `tree` | the tree, and the details panel after its own |
-| `filer` | a file tree: the tree's files and the picker's |
-| `details` | the details panel |
-| `console` | the console while it shows a session |
-| `console.claude`, `console.codex`, `console.pi`, `console.opencode` | the console of that agent's session, before `console` |
-| `prompt` | the prompt, before Neovim |
-| `draft` | a new session not started yet |
-| `viewer` | a file viewer, and a pull request's or issue's tab |
-| `overlay` | what is drawn over the window: a picker, a menu, a question, the keys help |
-| `confirm` | a question to answer, before `overlay` |
-| `lightbox` | the lightbox |
-
-Adroit binds keys in an agent's area where that agent takes a key otherwise
-than the prompt would: <kbd>Tab</kbd> in Claude Code's console writes in the
-prompt, where it takes the suggested prompt.
-
-A key is its modifiers and its name joined by `+`: `Ctrl+q`, `Shift+Tab`,
-`Mod+p`. A sequence is keys separated by spaces: `g g`, `Ctrl+q h`. A
-character carries its case, so `G` is <kbd>Shift+g</kbd>.
+The keys are kept in the app or browser you change them in.

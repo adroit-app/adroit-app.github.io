@@ -1,0 +1,115 @@
+---
+// The mark as the app icon draws it, ink on vermilion with the current pane in
+// white. It starts as the logo is and lets the current pane be moved.
+const panes = [
+  { id: "left", d: "M36 12H46.5V88H4Z" },
+  { id: "upper", d: "M53.5 12H64L81.2 52H53.5Z" },
+  { id: "lower", d: "M53.5 59H84.1L96 88H53.5Z" },
+];
+const keys = [
+  { key: "h", does: "Move to the pane on the left" },
+  { key: "j", does: "Move to the pane below" },
+  { key: "k", does: "Move to the pane above" },
+  { key: "l", does: "Move to the pane on the right" },
+];
+---
+
+<div class="panes">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    {panes.map(({ id, d }) => <path d={d} data-pane={id} class:list={[id === "lower" && "current"]} />)}
+  </svg>
+  <div class="keys" role="group" aria-label="Move the current pane of the mark">
+    {
+      keys.map(({ key, does }) => (
+        <button type="button" data-key={key} aria-label={does}>
+          {key}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .panes {
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+  }
+  svg {
+    width: 100%;
+    max-width: 30rem;
+  }
+  path {
+    fill: var(--ink);
+    cursor: pointer;
+  }
+  .current {
+    fill: #fff;
+  }
+  .keys {
+    display: flex;
+    gap: 0.5rem;
+  }
+  button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 600 1.0625rem/1 var(--font-mono);
+    cursor: pointer;
+  }
+  button:hover,
+  button.pressed {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      transition: fill 90ms linear;
+    }
+  }
+</style>
+
+<script>
+  type Pane = "left" | "upper" | "lower";
+  type Key = "h" | "j" | "k" | "l";
+
+  const root = document.querySelector<HTMLElement>(".panes");
+  if (root) {
+    let current: Pane = "lower";
+    let right: Pane = "lower";
+    const show = (pane: Pane) => {
+      current = pane;
+      if (pane !== "left") right = pane;
+      for (const path of root.querySelectorAll<SVGPathElement>("[data-pane]"))
+        path.classList.toggle("current", path.dataset.pane === pane);
+    };
+    const move = (key: Key) => {
+      if (key === "h") show("left");
+      if (key === "l" && current === "left") show(right);
+      if (key === "j" && current === "upper") show("lower");
+      if (key === "k" && current === "lower") show("upper");
+      const button = root.querySelector(`[data-key="${key}"]`);
+      button?.classList.add("pressed");
+      setTimeout(() => button?.classList.remove("pressed"), 140);
+    };
+    const isKey = (key: string | undefined): key is Key =>
+      key !== undefined && ["h", "j", "k", "l"].includes(key);
+
+    root.addEventListener("click", (event) => {
+      const at = event.target as Element;
+      const key = at.closest<HTMLElement>("[data-key]")?.dataset.key;
+      if (isKey(key)) move(key);
+      const pane = at.closest<SVGPathElement>("[data-pane]")?.dataset.pane;
+      if (pane) show(pane as Pane);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || !isKey(event.key)) return;
+      if ((event.target as Element).closest("input, textarea, select, [contenteditable]")) return;
+      const { bottom, top } = root.getBoundingClientRect();
+      if (bottom > 0 && top < innerHeight) move(event.key);
+    });
+  }
+</script>

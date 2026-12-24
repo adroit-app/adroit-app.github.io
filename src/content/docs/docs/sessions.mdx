@@ -1,0 +1,70 @@
+---
+title: Sessions
+description: Start sessions in a folder or a new worktree, name them, stop and continue them, and see which one needs you.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+A session is one conversation with one agent. It runs on its machine apart from any window, so closing the window, losing the network or updating Adroit leaves it running.
+
+## Start one
+
+<kbd>Cmd+n</kbd> drafts a session in the folder you are in, and <kbd>Cmd+p</kbd> finds another folder by name. The draft holds:
+
+- **Starts in**: the folder. Folders you used lately are offered, and typing a path offers what is inside it.
+- **Agent setup**: the agent, or one of your [profiles](/docs/agents/).
+- **New worktree**: a name here gives the session a worktree of its own.
+- **Worktree base**: what the new worktree starts from. **Current work** starts from where the folder stands now, and you can name another revision.
+- **Continues**: a new conversation, or an earlier one of the agent's.
+
+Beside the prompt are the settings the agent offers, such as its mode, model and effort. When something keeps the session from starting, the draft stays with your prompt and says why.
+
+### Worktrees
+
+In a jj repository the new worktree is a jj workspace, and in a git repository a git worktree. It is put in a folder beside the repository, named after it with `-wt`. Set `wt.basedir` in your git configuration to put worktrees elsewhere.
+
+Delete a worktree from its row in the tree. What isn't committed in it goes too, while its branch and commits stay. Sessions, terminals and editors that still run in it are closed first; the question you are asked says how many.
+
+### Repositories you don't have yet
+
+The [picker](/docs/window/#find-anything) lists the repositories [ghq](https://github.com/x-motemen/ghq) keeps. Type a repository's address to clone it with ghq, or `github:` to look through the ones your `gh` login can see.
+
+### Scratch
+
+A session with no folder chosen works in a scratch folder, `~/.local/share/adroit/scratch` unless you [change it](/docs/settings/). The tree gathers such work under **Scratch**.
+
+## See how they stand
+
+The tree marks each session: starting, working, waiting for you, idle, sleeping, failed or stopped. One whose agent ended its turn but left work running in the background is marked apart.
+
+**Needs you**, below the tree, lists the sessions of every machine that wait for an answer or have a finished turn you haven't read. When the window isn't in front, a system notification tells you too. **Settings → Window** chooses what you are told of.
+
+<Shot name="tree" width={341} alt="The tree lists projects with their sessions, terminals and worktrees. Needs you is below it." />
+
+## Name them
+
+A session takes the title its agent gives it. To name it yourself, press <kbd>R</kbd>, or double-click the name in the bar of its pane. You can also begin the first prompt with a line such as `name: Fix the login`. A name you give is kept.
+
+Beside the name is a short code, such as `yy3f`. It never changes, and names the session on the [command line](/docs/command-line/).
+
+## Stop and forget
+
+<kbd>Ctrl+q</kbd> <kbd>C</kbd> stops the session: its agent ends, and the conversation stays in the tree to read until nothing has touched it for 30 days. `kept_days` in [the settings](/docs/settings/#sessions) changes that. Pressed on a stopped session, the same keys offer to forget it. Forgetting takes it out of the tree and deletes Adroit's copy, while the agent keeps its own record.
+
+**Close all…** in the menu of a workspace or worktree stops everything in it at once, after asking.
+
+## Continue a conversation
+
+Open a stopped session and choose **Continue**. A new agent goes on with the same conversation, with the mode, model and effort you pick there.
+
+A conversation that Adroit didn't start, or that you have forgotten, can be continued too: draft a session in its folder and choose the conversation under **Continues**.
+
+## Sleep
+
+A session that has been idle for half an hour goes to sleep to free its memory, where its agent supports that. Its history stays readable, and your next prompt wakes it. `idle_seconds` in [the settings](/docs/settings/#sessions) changes the time.
+
+While a session runs, Adroit keeps the machine from going to sleep by itself. The display still turns off. A switch in **Settings → General**, **Keep … awake** with the machine's name, turns this off for sessions started after the server restarts.
+
+## The agent's own interface
+
+To use the agent's own terminal interface, choose **Open in …'s terminal** in the menu of the pane's bar. The conversation goes on there, in the same pane, and **Back to chat** returns with everything that was said. This works while the session is idle, for agents that have such an interface.

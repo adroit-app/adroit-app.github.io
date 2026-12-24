@@ -5,8 +5,9 @@ The landing page and the user documentation for [Adroit](https://github.com/adro
 ## Tech stack
 
 - [Astro](https://astro.build) with [Starlight](https://starlight.astro.build) for the documentation: sidebar, full-text search (Pagefind), light and dark themes and the table of contents come with it.
-- The landing page (`src/pages/index.astro`) is a plain Astro page with its own styles, outside Starlight. Its picture of Adroit's window is drawn in HTML and CSS, in the window's own colours and layout; the picker and the console are screenshots of the real window.
-- Fonts are Outfit, the face the wordmark is drawn from, for the headings, IBM Plex Sans for the text and JetBrains Mono for code and keys, self-hosted through Fontsource. Colours are the brand's charcoal and ivory, with the app's own blue and ground.
+- The landing page (`src/pages/index.astro`) is a plain Astro page with its own styles, outside Starlight. It follows the theme chosen in the documentation, or the system's.
+- Instrument Sans for the text and JetBrains Mono for code and keys, self-hosted through Fontsource.
+- Colours and logos follow [adroit-brand](https://github.com/adroit-app/adroit-brand): vermilion, ink and white, with the current pane of the mark in white where the ground is vermilion.
 - Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Development
@@ -26,29 +27,49 @@ just preview   # serve dist/
 src/
 ├── pages/index.astro          # landing page
 ├── components/
-│   ├── AppWindow.astro        # Adroit's main window, drawn for the landing page
-│   ├── Screenshot.astro       # a screenshot of the window, in the page's theme
-│   └── Icon.astro             # an icon of src/icons/, inlined
+│   ├── Shot.astro             # a screenshot, in the page's theme
+│   ├── PanesMark.astro        # the mark whose current pane h, j, k and l move
+│   └── Command.astro          # a command with a button that copies it
 ├── content/docs/docs/         # the documentation, served under /docs/
-├── icons/                     # the Tabler icons the window draws, with their licence
-└── styles/                    # fonts, Starlight theme, landing page
-public/
-├── logo/                      # brand logos, from adroit-brand
-└── screenshots/               # the window, as <name>-light.png and <name>-dark.png
+├── assets/logo/               # the logo, from adroit-brand
+├── assets/screenshots/        # <name>-light.png and <name>-dark.png
+└── styles/                    # fonts, landing page, Starlight theme
+public/                        # favicon, touch icon, social preview
 scripts/
-└── check-links.py             # checks every internal link and #fragment in dist/
+├── check-links.py             # checks every internal link and #fragment in dist/
+├── social.html                # the source of public/social.png
+└── screenshots/               # makes the screenshots
 ```
+
+When a page of the documentation moves or goes away, add its old address to `redirects` in `astro.config.mjs`.
 
 ## Keeping up with Adroit
 
-The documentation describes Adroit's behaviour in the words of a user; its source of truth is `docs/spec/` in the Adroit repository. Describe only what the specs promise, and when the behaviour changes there, change the page that describes it here. The complete key and settings references are generated in the Adroit repository; link to them rather than copying them.
+The documentation describes the latest release of Adroit, not its `main` branch, in the words of a user. Its source of truth is `docs/spec/` in the Adroit repository at the release's tag. Describe only what the specs promise, and when the behaviour changes there, change the page that describes it here. The complete key and settings references are generated in the Adroit repository; link to them rather than copying them.
 
-`AppWindow.astro` copies the window's colours and proportions from `crates/window/assets/css/` in the Adroit repository, and its icons from `crates/core/icons/tabler/`. When the window's look changes there, change the drawing here.
+## Screenshots
 
-The screenshots are of the real window, taken in a macOS VM with the appearance set to Light and then Dark, cropped to the window and scaled to 1600 pixels wide. When the window's look changes, take them again.
+The screenshots are of the released app, in a throwaway macOS VM. The repositories and conversations in them are made up: `demo-agent.py` stands in for the agents and plays `scenarios.json`. Never take them on a machine in use, and look at each one at full size before adding it.
+
+Copy `scripts/screenshots/` and the release's disk image into the guest and run there:
+
+```sh
+./setup.sh              # the demo agents and repositories; replaces ~/src
+./install.sh Adroit.dmg # the app and its server
+./start.sh              # the demo sessions
+./reset.sh              # ends them, to play them afresh
+```
+
+With the screen at 2880x1800 pixels and Adroit's window zoomed, take a picture of the whole screen for each name `crop.mjs` lists, in both appearances. Then cut them on the host:
+
+```sh
+node scripts/screenshots/crop.mjs <folder of pictures>
+```
+
+`public/social.png` is `scripts/social.html` pictured at 1200x630.
 
 ## Writing the documentation
 
 - Write in English, in plain words: short sentences, the names of menus and settings as the app shows them, in bold.
-- Write keys as `<kbd>` elements, with `Mod` for the key that is Command on macOS.
+- Write keys as `<kbd>` elements, as they are on macOS (`Cmd`). The Keys page says what stands for them on Linux.
 - Link between pages with absolute paths (`/docs/window/`). `just check` fails on a link to a page or a heading that does not exist.
