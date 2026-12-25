@@ -1,12 +1,7 @@
-/* Outfit is the face the wordmark is drawn from (adroit-brand README), so it
-   carries the headings; IBM Plex Sans, a grotesque with a technical cut,
-   carries the reading; JetBrains Mono is the face Adroit's console draws in. */
-@import "@fontsource-variable/outfit/index.css";
-@import "@fontsource-variable/ibm-plex-sans/index.css";
-@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource-variable/jetbrains-mono";
 
 :root {
-  --adroit-font-display: "Outfit Variable", system-ui, -apple-system, sans-serif;
-  --adroit-font-body: "IBM Plex Sans Variable", system-ui, -apple-system, sans-serif;
-  --adroit-font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 }

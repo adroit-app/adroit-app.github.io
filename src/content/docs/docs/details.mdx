@@ -1,0 +1,52 @@
+---
+title: The details panel
+description: Read a session's state, plan, changed files, history, processes and pull request beside its conversation.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+The panel on the right follows the pane you are in. <kbd>Cmd+d</kbd> hides or shows it, and with the panel focused <kbd>1</kbd> to <kbd>9</kbd> choose its tab. Tabs with nothing to show are left out.
+
+## Overview
+
+The first tab says how the session stands: what it is doing and for how long, or what it waits for. Then come its agent and model, branch and folder, and in short its plan, changed files, pull request, what is running and the links from the conversation.
+
+## Timeline
+
+For work of several steps, an agent can record its plan in Adroit and keep it current. The timeline shows each goal with its progress and time, and each step as pending, under way, blocked or done, with a note of its result. Open a step to see why it exists and how it changed.
+
+<Shot name="timeline" width={277} alt="The overview of a session with its timeline: two of four steps are done, and three files are changed." />
+
+The plan belongs to the conversation, so it is still there after the session is stopped and continued.
+
+## Changes
+
+**Changed files** in the overview are those that differ from the branch the worktree goes back to, committed or not. The **Changes** tab shows what isn't committed yet and, under **Log**, the history. Choose a file to read its diff.
+
+<Shot name="changes" width={736} alt="The Changes tab shows the diff of src/forecast.ts beside the conversation." />
+
+## Activity
+
+What the session has running and has run: agents it handed work to, shells it left in the background, and other processes its agent started. Open one to see its output or its command, folder, ports, processor and memory. You can stop a shell or a process here, and force one that doesn't end.
+
+## Chat
+
+**Prompts** lists what you asked, the latest first, with how long the work took and what it changed. Go to a prompt in the conversation, put it back in the composer to change and send again, or use it in a new session.
+
+**Links** gathers the pull requests, issues and pages the conversation mentions, and what the session's machine serves. **Images** gathers its pictures.
+
+## Files
+
+The files of the session's folder. See [Files and editors](/docs/files/).
+
+## GitHub and messages
+
+A GitHub tab appears when the repository [is on GitHub](/docs/extensions/#github), and **Messages** once the session has spoken with [another one](/docs/opening-sessions/).
+
+## The foot
+
+Under every tab are the usage limits of the session's account, for Claude Code and Codex, and the load of its machine. Click a heading to fold it.
+
+## Arrange it
+
+**Settings → Details panel** shows a picture of the panel. Move tabs, name them, choose what each one shows, and what stands at the foot. A change applies at once, and you can go back to Adroit's own arrangement.

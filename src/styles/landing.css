@@ -1,66 +1,28 @@
-/* The landing page. Its paper and ink are the brand's ivory and charcoal
-   (adroit-brand README); --rule, --wash and --muted are tints of them, not new
-   hues. The accent is the app's own blue, and the one dark band is the app's
-   ground (#131A24), so the window drawn on the page sits in its own colours. */
 :root {
+  --vermilion: #f2542d;
+  --ink: #1b1014;
+  --paper: #f5f5f2;
+
+  --ground: #ffffff;
+  --panel: var(--paper);
+  --text: var(--ink);
+  --quiet: #5f5257;
+  --line: #dcd9d6;
+  --link: #b5350f;
+  --gap: clamp(5rem, 11vw, 9rem);
+  --edge: clamp(1.25rem, 4vw, 3.5rem);
+  --wide: 85rem;
   color-scheme: light;
-  --paper: #f7f4ec;
-  --ink: #2a2b27;
-  --charcoal: #3b3d38;
-  --ivory: #f1ede2;
-  --muted: #5e5f58;
-  --rule: #ddd7c8;
-  --wash: #ece7da;
-  --link: #34609c;
-  --accent: #719cd6;
-  --wait: #a9821f;
-  --band: #131a24;
-  --measure: 38rem;
-  --page: 76rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #232421;
-    --ink: #f1ede2;
-    --muted: #b6b2a7;
-    --rule: #42443e;
-    --wash: #2c2d29;
-    --link: #9dbbe5;
-    --wait: #dbc074;
-    --band: #131a24;
-  }
-}
 :root[data-theme="dark"] {
+  --ground: var(--ink);
+  --panel: #2a1c21;
+  --text: var(--paper);
+  --quiet: #b9adb1;
+  --line: #46363c;
+  --link: #ff8a69;
   color-scheme: dark;
-  --paper: #232421;
-  --ink: #f1ede2;
-  --muted: #b6b2a7;
-  --rule: #42443e;
-  --wash: #2c2d29;
-  --link: #9dbbe5;
-  --wait: #dbc074;
-  --band: #131a24;
-}
-
-.on-dark {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .on-light {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .on-dark {
-    display: revert;
-  }
-}
-:root[data-theme="dark"] .on-light {
-  display: none;
-}
-:root[data-theme="dark"] .on-dark {
-  display: revert;
 }
 
 *,
@@ -70,438 +32,479 @@
 }
 
 html {
+  scroll-padding-top: 1.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--adroit-font-body);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--ink);
-  background: var(--paper);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-a {
-  color: var(--link);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
-}
-a:focus-visible,
-.button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 0.4rem;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
-h3 {
+h3,
+p,
+dl,
+dd,
+ul,
+figure {
   margin: 0;
-  text-wrap: balance;
-  font-family: var(--adroit-font-display);
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 6.6vw, 6rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
+  line-height: 1.04;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 3px;
 }
 
 code,
-pre {
-  font-family: var(--adroit-font-mono);
-  font-size: 0.86em;
+kbd {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
 }
 
-kbd {
-  display: inline-block;
-  padding: 0.05em 0.45em;
-  border: 1.5px solid var(--rule);
-  border-bottom-width: 3px;
-  border-radius: 0.4em;
-  font-family: var(--adroit-font-mono);
-  font-size: 0.8em;
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
-  color: var(--ink);
-  background: var(--paper);
+code {
+  font-size: 0.9em;
 }
 
 .skip {
   position: absolute;
-  left: -100vw;
-}
-.skip:focus {
-  left: var(--gutter);
+  left: var(--edge);
   top: 0.75rem;
   z-index: 1;
-  padding: 0.25rem 0.75rem;
-  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.site-header,
-main > section,
-.site-footer {
-  width: 100%;
-  max-width: var(--page);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+.skip:not(:focus) {
+  clip-path: inset(50%);
 }
 
-.site-header {
+.bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1.25rem;
-}
-.brand {
-  display: inline-flex;
-}
-.brand img {
-  width: auto;
-  height: 2.1rem;
-}
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.25rem 1.5rem;
-  font-size: 0.95rem;
-}
-.site-nav a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.site-nav a:hover {
-  color: var(--link);
+  gap: 1.5rem;
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin: 0 auto;
+  padding: 1.125rem var(--edge);
 }
 
-/* Hero: the claim set wide over the window it describes. */
+.home,
+.home img {
+  display: block;
+}
+
+.bar nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.bar nav a {
+  padding: 0.375rem 0;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration-line: none;
+}
+
+.bar nav a:hover {
+  text-decoration-line: underline;
+}
+
+:root:not([data-theme="dark"]) .on-dark,
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+
 .hero {
-  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
-  text-align: center;
-}
-.eyebrow {
-  margin: 0 0 1.25rem;
-  font-family: var(--adroit-font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-}
-.hero h1 {
-  max-width: 15ch;
-  margin-inline: auto;
-  font-size: clamp(2.6rem, 6.4vw, 5rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
-.hero h1 em {
-  font-style: normal;
-  color: var(--link);
-}
-.lede {
-  max-width: 40rem;
-  margin: 1.5rem auto 0;
-  font-size: 1.15rem;
-  color: var(--muted);
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-.hero .actions {
-  justify-content: center;
-}
-.button {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  border: 1.5px solid var(--rule);
-  border-radius: 0.6rem;
-  font-weight: 600;
-  text-decoration: none;
+  --command-gap: var(--vermilion);
+  background: var(--vermilion);
   color: var(--ink);
-  background: transparent;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-.button:hover {
-  border-color: var(--ink);
-}
-.button.is-primary {
-  border-color: var(--ink);
-  color: var(--paper);
-  background: var(--ink);
-}
-.button.is-primary:hover {
-  border-color: var(--muted);
-  background: var(--muted);
-}
-.fine {
-  margin: 1rem 0 0;
-  font-size: 0.9rem;
-  color: var(--muted);
 }
 
-main > section.window {
-  max-width: calc(var(--page) + 6rem);
-}
-
-main > section + section {
-  padding-top: clamp(3.5rem, 8vw, 6.5rem);
-}
-main > section.window + section {
-  padding-top: clamp(4rem, 9vw, 7.5rem);
-}
-main > section:last-child {
-  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
-}
-main h2 {
-  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-}
-.section-lede {
-  max-width: var(--measure);
-  margin: 1rem 0 0;
-  color: var(--muted);
-}
-
-/* The three things Adroit is chosen for, numbered as the concept ranks them. */
-.pillar-list {
-  list-style: none;
-  counter-reset: pillar;
+.hero-in {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin: 2.75rem 0 0;
-  padding: 0;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) var(--edge) clamp(9rem, 18vw, 17rem);
 }
-.pillar-list li {
-  counter-increment: pillar;
+
+.hero-text > p {
+  max-width: 34rem;
+  margin: 1.75rem 0 2.25rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.hero-text .command {
+  width: fit-content;
+}
+
+.hero-text > .hero-note {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+
+.hero a {
+  color: inherit;
+}
+
+.hero a,
+.hero-note {
+  font-weight: 500;
+}
+
+.hero :focus-visible,
+.hero .command :focus-visible {
+  outline-color: var(--ink);
+}
+
+.hero .command :focus-visible {
+  outline-color: #fff;
+  outline-offset: -3px;
+}
+
+.window {
+  max-width: var(--wide);
+  width: calc(100% - 2 * var(--edge));
+  margin: calc(-1 * clamp(6rem, 14vw, 13rem)) auto 0;
+}
+
+.window img,
+.review img {
+  width: 100%;
+  border-radius: 0.875rem;
+  box-shadow: 0 0 0 1px rgb(27 16 20 / 0.16);
+}
+
+:root[data-theme="dark"] :is(.window, .review) img {
+  box-shadow: 0 0 0 1px rgb(245 245 242 / 0.16);
+}
+
+.split,
+.review,
+.vim,
+.more,
+.install {
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin: var(--gap) auto 0;
+  padding: 0 var(--edge);
+}
+
+.text p,
+.review-text p,
+.vim-text p,
+.install-text p {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.5rem;
+}
+
+.split > * {
+  background: var(--panel);
+}
+
+.split .text {
   display: flex;
   flex-direction: column;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--ink);
-}
-.pillar-list li::before {
-  content: "0" counter(pillar);
-  margin-bottom: 0.75rem;
-  font-family: var(--adroit-font-mono);
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.pillar-list h3 {
-  font-size: 1.55rem;
-}
-.pillar-list p {
-  margin: 0.6rem 0 0;
-  color: var(--muted);
-}
-.keys {
-  display: grid;
-  gap: 0.5rem;
-  margin: auto 0 0;
-  padding-top: 1.25rem;
-}
-.keys div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.92rem;
-}
-.keys dt {
-  display: flex;
-  gap: 0.25rem;
-}
-.keys dd {
-  margin: 0;
-  color: var(--muted);
+  justify-content: flex-end;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
 }
 
-.ground-list {
-  list-style: none;
+.split .picture {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  margin: 2.5rem 0 0;
-  padding: 0;
-  border-top: 1.5px solid var(--rule);
-}
-.ground-list li {
-  padding: 1.5rem 1.5rem 1.75rem 0;
-  border-bottom: 1.5px solid var(--rule);
-}
-.ground-list h3 {
-  font-size: 1.3rem;
-}
-.ground-list h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.ground-list h3 a:hover {
-  color: var(--link);
-}
-.ground-list p {
-  margin: 0.5rem 0 0;
-  color: var(--muted);
+  place-items: center;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
 }
 
-/* Prose beside a screenshot of the window; flipped, the screenshot leads, so
-   two in a row do not stack on the same side. */
-.tree-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-}
-.tree-section.is-flipped {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-}
-.tree-section.is-flipped > .tree-copy {
-  order: 1;
-}
-.tree-copy p {
-  max-width: var(--measure);
-  margin: 1rem 0 0;
-  color: var(--muted);
-}
-
-.not-list {
-  list-style: none;
-  max-width: 48rem;
-  margin: 2rem 0 0;
-  padding: 0;
-}
-.not-list li {
-  padding-block: 0.9rem;
-  border-top: 1.5px solid var(--rule);
-}
-.not-list li:last-child {
-  border-bottom: 1.5px solid var(--rule);
-}
-.not-list strong {
-  font-weight: 600;
-}
-.more {
-  margin: 1.5rem 0 0;
-}
-
-/* Install sits on the app's ground: the one band of the page in the window's
-   own dark, whatever the theme. */
-.install {
-  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
-  border-radius: 1.25rem;
-  color: #f1ede2;
-  background: var(--band);
-}
-.install h2 {
-  color: #f1ede2;
-}
-.install .section-lede {
-  color: rgb(241 237 226 / 0.75);
-}
-.install .section-lede code {
-  color: #f1ede2;
-}
-.install .button {
-  border-color: rgb(241 237 226 / 0.3);
-  color: #f1ede2;
-}
-.install .button:hover {
-  border-color: #f1ede2;
-}
-.install .button.is-primary {
-  border-color: #f1ede2;
-  color: #131a24;
-  background: #f1ede2;
-}
-.install .button.is-primary:hover {
-  border-color: #dcd8cd;
-  background: #dcd8cd;
-}
-.install-ways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1rem;
-  margin-top: 2rem;
-}
-.install-way {
-  padding: 1.25rem 1.5rem;
-  border: 1px solid #29323e;
-  border-radius: 0.8rem;
-  background: #192330;
-}
-.install-way h3 {
-  font-size: 1.3rem;
-  color: #f1ede2;
-}
-.install-way p {
-  margin: 0.5rem 0 0;
-  color: rgb(241 237 226 / 0.75);
-  font-size: 0.95rem;
-}
-.install-way code {
-  display: block;
-  margin-top: 0.75rem;
-  padding: 0.6rem 0.8rem;
+.split .picture img {
   border-radius: 0.5rem;
-  color: #cdcecf;
-  background: #131a24;
-  overflow-wrap: anywhere;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-.site-footer {
+.review-text {
   display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.review-text h2 {
+  grid-row: span 2;
+}
+
+.review-text p:first-of-type {
+  margin-top: 0.375rem;
+}
+
+.vim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
+
+.vim dl > div {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
   gap: 1.25rem;
-  padding-block: 2.5rem 3rem;
-  border-top: 1.5px solid var(--rule);
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-.footer-brand {
-  display: flex;
   align-items: center;
-  gap: 0.75rem;
+  padding: 0.8125rem 0;
+  border-top: 1px solid var(--line);
 }
-.footer-brand p {
-  margin: 0;
+
+.vim dl > div:last-child {
+  border-bottom: 1px solid var(--line);
 }
-.footer-nav {
+
+.vim dt {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-}
-.footer-nav a {
-  color: var(--ink);
-}
-.footer-legal {
-  margin: 0;
-  font-size: 0.85rem;
+  align-items: center;
+  gap: 0.375rem;
 }
 
-@media (max-width: 52rem) {
-  .tree-section,
-  .tree-section.is-flipped {
+.vim dt span {
+  color: var(--quiet);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.75rem;
+  padding: 0.2rem 0.45rem;
+  background: var(--text);
+  color: var(--ground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.aside {
+  grid-column: 2;
+  margin-top: 1rem;
+  color: var(--quiet);
+}
+
+.away {
+  margin-top: var(--gap);
+  background: var(--ink);
+  color: var(--paper);
+  --link: #ff8a69;
+}
+
+:root[data-theme="dark"] .away {
+  background: var(--panel);
+}
+
+.away-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) var(--edge);
+}
+
+.away .text {
+  max-width: 40rem;
+}
+
+.phone {
+  justify-self: center;
+  width: min(20rem, 100%);
+  padding: 0.625rem;
+  border-radius: 2.5rem;
+  background: #453238;
+}
+
+.phone img {
+  width: 100%;
+  border-radius: 1.875rem;
+}
+
+.more ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2.25rem clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.more h3 a {
+  color: inherit;
+}
+
+.more p {
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+
+.install {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+:root[data-theme="dark"] .install {
+  --command-ground: #000;
+}
+
+.ways h3:not(:first-child) {
+  margin-top: 2.25rem;
+}
+
+.ways h3 + * {
+  margin-top: 0.75rem;
+}
+
+.ways .command + p {
+  margin-top: 0.75rem;
+  color: var(--quiet);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin: var(--gap) auto 0;
+  padding: 2rem var(--edge) 3rem;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+@media (max-width: 56rem) {
+  .hero-in,
+  .split,
+  .review-text,
+  .vim,
+  .away-in,
+  .install {
     grid-template-columns: minmax(0, 1fr);
   }
-  .tree-section.is-flipped > .tree-copy {
-    order: 0;
+
+  .hero-in {
+    gap: 2.5rem;
+    padding-bottom: 6.5rem;
+  }
+
+  .hero .panes {
+    justify-self: center;
+  }
+
+  .review-text p:first-of-type {
+    margin-top: 1.25rem;
+  }
+
+  .window {
+    margin-top: -4rem;
+  }
+
+  .window img,
+  .review img {
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  .window img {
+    object-position: 42% 0;
+  }
+
+  .review img {
+    object-position: 100% 0;
+  }
+
+  .vim dl {
+    margin-top: 2rem;
+  }
+
+  .aside {
+    grid-column: 1;
+  }
+
+  .away-in {
+    justify-items: center;
   }
 }
 
-@media (max-width: 30rem) {
-  .site-nav a[href^="https://github.com"] {
-    display: none;
+@media (max-width: 34rem) {
+  .vim dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .hero-text .command {
+    width: 100%;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

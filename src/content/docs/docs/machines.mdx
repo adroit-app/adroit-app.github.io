@@ -1,0 +1,55 @@
+---
+title: Machines and your phone
+description: Reach the sessions of one machine from another computer, a browser or a phone.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+Sessions run on the machine you started them on. Any device you have paired with it can read and answer them, at the same time as others.
+
+Devices reach a machine on your local network. To reach it from elsewhere, put both on [Tailscale](https://tailscale.com). Adroit has no accounts and runs no relay.
+
+## Another computer with the app
+
+1. In the app, choose **Add machine…** below the tree.
+2. Choose one of the machines it hears on your network, or type a host name or an IP address.
+3. On the other machine, allow pairing: in Adroit open **Settings → Accept connections**, or run `adroit pair`.
+4. Type the code your app shows there.
+
+The machine then has a heading of its own in the tree, and you work with it as with your own. It needs Adroit running as [a service](/docs/install/#start-the-server); no window has to be open there.
+
+## A browser or a phone
+
+A machine can serve Adroit as a page. This is off until you turn it on, and the page is served only to browsers on the machine itself and to a proxy there, never over plain HTTP on your network. With Tailscale:
+
+1. Turn on **Serve the web page** in **Settings → General**.
+2. On the machine, put Tailscale's HTTPS in front of the page:
+
+   ```sh
+   tailscale serve --bg 7414
+   ```
+
+3. Open the `https://` address it prints on your phone.
+4. Allow pairing on the machine, in **Settings → Accept connections** or with `adroit pair`, and type the code the phone shows.
+
+On a phone, add the page to your home screen to open it like an app.
+
+<Shot name="phone" width={300} alt="A session in a phone's browser asks for permission to run a command." />
+
+For a browser on the machine itself, `adroit open` opens the page with nothing to pair, once **Serve the web page** is on.
+
+A browser lists the machine that served its page, and you can add others there by the address of their pages.
+
+## Paired devices
+
+**Settings → Accept connections** lists the devices paired with a machine, when each paired and when it was last connected. Forget one, and it has to pair again. `adroit devices` and `adroit forget` do the same in a terminal.
+
+A paired device can do everything you can do in the window, so pair only your own.
+
+## On the local network
+
+A machine announces its name on the local network so the app can offer it. The announcement lets nobody in. Turn it off with **Announce on the local network** in **Settings → General**.
+
+## Restart a server
+
+After an update, restart a machine's server from its heading's menu. Sessions and terminals go on. **Restart terminal host…** is different: it ends every terminal on that machine.

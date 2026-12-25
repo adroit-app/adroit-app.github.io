@@ -1,0 +1,44 @@
+---
+title: Introduction
+description: What Adroit is, what it does for you and where to go next.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+Adroit is an Agent Workspace for people who live in Vim: one place to drive any coding agent, by hand and the way you edit, from wherever you are.
+
+Sessions with Claude Code, Codex, Pi and OpenCode stand side by side in one window. You read each one as a conversation, write to it in Neovim, and move around the window with Vim's motions.
+
+<Shot name="workspace" width={736} alt="Adroit's window with two sessions side by side, the tree on the left and the details panel on the right." />
+
+:::note
+Adroit is early: it runs, but expect rough edges and changes.
+:::
+
+## What it does
+
+- Runs every agent through the [Agent Client Protocol](https://agentclientprotocol.com), with the program and the login you already have.
+- Lists the sessions that need you, and tells you when one starts to wait.
+- Keeps a session's plan, changed files, history and running processes beside its conversation.
+- Opens terminals and files in the same tabs and panes.
+- Reaches the same sessions from the desktop app, a browser, a phone and the command line.
+
+## What it doesn't do
+
+- It doesn't manage agents for you. Each session plans and does its own work, and answers to you.
+- It doesn't replace your editor. You can change a file in it, but larger work belongs in the editor you already use.
+- It doesn't reach across the internet by itself. Devices meet on your local network or on [Tailscale](https://tailscale.com).
+
+## Words used here
+
+- A **session** is a conversation with one agent, working in one folder. It keeps running when you close the window.
+- A **workspace** is the folder a session works in. When it is a git or jj repository, its worktrees are listed under it.
+- A **machine** is a computer that runs sessions. The window can list several.
+- An **environment** is a named place on a machine with sessions, agents and settings of its own. There is only one until you add another.
+- A **profile** is an agent set up under a name, with its own program, account or defaults.
+
+## Where to go next
+
+1. [Install Adroit](/docs/install/).
+2. [Start your first session](/docs/getting-started/).
+3. Learn [the keys](/docs/keys/), or press <kbd>F1</kbd> in the window.

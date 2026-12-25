@@ -1,120 +1,85 @@
 ---
 title: Install
-description: Install Adroit with Homebrew or Nix, or build it from source on macOS and Windows.
+description: Install Adroit on macOS or Linux, or the adroit program alone with Nix, and keep it up to date.
 ---
 
-## What it needs
+Adroit runs the agents installed on your machine, with the logins they have. Install at least one first and check that it works in a terminal: [Claude Code](https://code.claude.com/docs), [Codex](https://developers.openai.com/codex/cli), [Pi](https://pi.dev) or [OpenCode](https://opencode.ai). [Other agents](/docs/agents/) work too. Pi needs [a profile](/docs/agents/#profiles) before Adroit offers it.
 
-Adroit needs git and at least one supported agent on your `PATH`:
+## macOS
 
-| Agent       | Program                                               |
-| ----------- | ----------------------------------------------------- |
-| Claude Code | `claude`                                              |
-| Codex CLI   | `codex`                                               |
-| Pi          | `pi`                                                  |
-| OpenCode    | `opencode` from `@opencode/cli`, version 2.1 or later |
-
-These are optional:
-
-- **jj**, to read jj repositories and create jj workspaces.
-- **ghq**, whose repositories the picker offers, and which clones a
-  repository you type into it.
-- **gh**, the GitHub CLI, logged in, to list a repository's
-  [pull requests and issues](/docs/github/) and to look through GitHub for a
-  repository to clone.
-
-## Homebrew
-
-On an Apple silicon Mac, install the latest release with Homebrew:
+On an Apple silicon Mac, with [Homebrew](https://brew.sh):
 
 ```sh
 brew install --cask adroit-app/tap/adroit
 ```
 
-`brew upgrade --cask adroit` updates it.
+This installs the app and the `adroit` [command](/docs/command-line/).
 
-Each [release](https://github.com/adroit-app/Adroit/releases) carries the disk
-image the cask installs. Adroit.app is signed by a self-signed certificate,
-not by an Apple Developer ID, so a copy downloaded by hand needs its
-quarantine removed, or opening it allowed in **System Settings › Privacy &
-Security**. The cask does this itself.
+### Without Homebrew
+
+Download the disk image from the [latest release](https://github.com/adroit-app/Adroit/releases/latest) and move Adroit to your Applications folder. The app is signed with a self-signed certificate rather than an Apple Developer ID, so macOS refuses the downloaded copy until you remove its quarantine:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Adroit.app
 ```
 
-The app carries the Neovim its prompt and console reader run. Opening a file
-in Neovim runs the `nvim` on your `PATH`.
+The Homebrew cask does this for you.
 
-The `adroit` command is `/Applications/Adroit.app/Contents/MacOS/adroit`. Add
-that directory to your `PATH` to use the `adroit` commands from your terminal.
+## Linux
 
-## Nix
+Download the deb or rpm package for x86_64 or aarch64 from the [latest release](https://github.com/adroit-app/Adroit/releases/latest) and install it with your package manager, for example:
 
-The flake builds Adroit, prebuilt in the `adroit` Cachix cache:
+```sh
+sudo apt install ./Adroit_*.deb
+```
+
+```sh
+sudo dnf install ./Adroit-*.rpm
+```
+
+## Nix, without the window
+
+The flake gives the `adroit` program alone, which serves a machine's sessions and its page. Use it on a machine you will reach from another one:
 
 ```sh
 nix profile install github:adroit-app/Adroit
 ```
 
-## Build from source
+A prebuilt package is in the `adroit` [Cachix](https://adroit.cachix.org) cache.
 
-Clone the [repository](https://github.com/adroit-app/Adroit). Its Nix
-development shell brings the Rust toolchain and everything else the build
-needs.
+There is no build for Windows.
 
-### The macOS app
+## Start the server
 
-Build the app and install it into **Applications**:
+A small server on the machine looks after its sessions. When you open the app and the server isn't running, the app offers to start it as your service. It then runs from login.
 
-```sh
-git clone https://github.com/adroit-app/Adroit.git
-cd Adroit
-nix develop -c just install-macos
-```
-
-The app is signed by the self-signed identity "Adroit Release" when your
-login keychain has it, so a local build keeps the permissions macOS gave the
-release or the build before it. Otherwise it is signed ad hoc.
-
-### Straight from the checkout
+Without the app, start it yourself:
 
 ```sh
-nix develop -c cargo run --release -p adroit
+adroit service enable
 ```
 
-Built and run this way, the prompt and the console reader run the `nvim` on
-your `PATH`, or the program `ADROIT_NVIM` names.
+[The command line](/docs/command-line/#the-service) tells how to restart, check and remove it.
 
-### Windows
+## Neovim
 
-Build with Rust, the MSVC build tools and LLVM installed, and Neovim on
-`PATH`:
+To write prompts in Neovim, have `nvim` on your `PATH`. Without it, prompts are written in a plain text field. See [Writing prompts](/docs/prompt/#neovim).
+
+## Update
+
+With Homebrew:
 
 ```sh
-cargo run --release -p adroit
+brew upgrade --cask adroit
 ```
 
-Shells there run PowerShell. One `adroit` opens one window, and Claude Code's
-external editor is not handed to it.
+Your sessions and terminals keep running. When the window is newer than the server that answers it, the window says so and offers to restart the server, which also leaves them running.
 
-### A work machine without a window
+### From 0.11 or earlier
 
-A machine that only runs the hosts and the session commands, such as a Linux
-server you pair with, needs no desktop window:
+Adroit was rebuilt in 0.12, and nothing is carried over from the earlier one.
 
-```sh
-nix develop -c cargo build --release -p adroit --no-default-features
-```
+1. End your sessions in the old Adroit before you update. They ran in its terminals and don't go on.
+2. Update, and start the new Adroit. It keeps the old folders aside as `adroit-cui`, beside its own under `~/.config`, `~/.local/state` and `~/.local/share`.
 
-That executable serves the hosts and runs the session, terminal and MCP
-commands, and refuses requests to open a window. See
-[Environments and work machines](/docs/environments/) to set it up.
-
-## Updating
-
-Your sessions keep running across an update: the window starts a new work
-host when the old one cannot talk with it, and nothing ends with it. When the
-terminal host has to be replaced, the window offers to restart it with a
-banner rather than doing it on its own, and the sessions and shells it held
-can be [brought back](/docs/getting-started/#when-the-host-goes) afterwards.
+The agents' own records stay where they were, so a new session can still [continue an earlier conversation](/docs/sessions/#continue-a-conversation). The old source is on the branch [`previous-cui-base-version`](https://github.com/adroit-app/Adroit/tree/previous-cui-base-version).
