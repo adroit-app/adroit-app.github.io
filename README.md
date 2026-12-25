@@ -1,6 +1,6 @@
 # Adroit Site
 
-The landing page and the user documentation for [Adroit](https://github.com/adroit-app/Adroit), published at [adroit-app.github.io](https://adroit-app.github.io).
+The landing page and the user documentation for [Adroit](https://github.com/adroit-app/Adroit), published at [adroit.lambdalisue.com](https://adroit.lambdalisue.com).
 
 ## Tech stack
 
@@ -8,7 +8,7 @@ The landing page and the user documentation for [Adroit](https://github.com/adro
 - The landing page (`src/pages/index.astro`) is a plain Astro page with its own styles, outside Starlight. It follows the theme chosen in the documentation, or the system's.
 - Instrument Sans for the text and JetBrains Mono for code and keys, self-hosted through Fontsource.
 - Colours and logos follow [adroit-brand](https://github.com/adroit-app/adroit-brand): vermilion, ink and white, with the current pane of the mark in white where the ground is vermilion.
-- Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+- Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The custom domain is set in the repository's Pages settings; a `CNAME` file would have no effect with this kind of deployment.
 
 ## Development
 
@@ -29,7 +29,9 @@ src/
 ├── components/
 │   ├── Shot.astro             # a screenshot, in the page's theme
 │   ├── PanesMark.astro        # the mark whose current pane h, j, k and l move
-│   └── Command.astro          # a command with a button that copies it
+│   ├── Command.astro          # a command with a button that copies it
+│   ├── Analytics.astro        # the Google Tag Manager tag, in production builds only
+│   └── Head.astro             # Starlight's head with that tag added
 ├── content/docs/docs/         # the documentation, served under /docs/
 ├── assets/logo/               # the logo, from adroit-brand
 ├── assets/screenshots/        # <name>-light.png and <name>-dark.png
