@@ -3,6 +3,7 @@ import "../styles/fonts.css";
 import "../styles/landing.css";
 import logo from "../assets/logo/adroit-logo-horizontal.svg?url";
 import logoLight from "../assets/logo/adroit-logo-horizontal-light.svg?url";
+import Analytics from "../components/Analytics.astro";
 import Command from "../components/Command.astro";
 import PanesMark from "../components/PanesMark.astro";
 import Shot from "../components/Shot.astro";
@@ -92,6 +93,7 @@ const more = [
       draw();
       system.addEventListener("change", draw);
     </script>
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -287,6 +289,7 @@ const more = [
       <nav aria-label="Footer">
         <a href="/docs/">Docs</a>
         <a href="/docs/concept/">Concept</a>
+        <a href="/docs/privacy/">Privacy</a>
         <a href={`${repository}/releases`}>Releases</a>
         <a href={`${repository}/issues`}>Issues</a>
         <a href="https://github.com/adroit-app/adroit-brand">Brand</a>

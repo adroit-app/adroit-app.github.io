@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { satteri } from "@astrojs/markdown-satteri";
 
-const site = "https://adroit-app.github.io";
+const site = "https://adroit.lambdalisue.com";
 
 export default defineConfig({
   site,
@@ -36,6 +36,7 @@ export default defineConfig({
       editLink: {
         baseUrl: "https://github.com/adroit-app/adroit-app.github.io/edit/main/",
       },
+      components: { Head: "./src/components/Head.astro" },
       customCss: ["./src/styles/fonts.css", "./src/styles/starlight.css"],
       sidebar: [
         {
@@ -74,6 +75,7 @@ export default defineConfig({
             { label: "Sessions that open sessions", slug: "docs/opening-sessions" },
             { label: "Command line", slug: "docs/command-line" },
             { label: "Concept", slug: "docs/concept" },
+            { label: "Privacy", slug: "docs/privacy" },
           ],
         },
       ],
